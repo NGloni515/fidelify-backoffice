@@ -19,6 +19,14 @@ export interface PassDetail {
   rewardsReady: number
   customer: { name: string; phone: string }
   program: { name: string; stampsRequired: number; rewardText: string }
+  coupons: UsableCoupon[]
+}
+
+export interface UsableCoupon {
+  id: string
+  title: string
+  details: string | null
+  endsOn: string
 }
 
 export interface PassSummary {
@@ -38,6 +46,11 @@ export const passesApi = {
     }),
   redeem: (serial: string) =>
     api<PassSummary>(`/passes/${encodeURIComponent(serial)}/redeem`, { method: 'POST' }),
+  redeemCoupon: (serial: string, couponId: string) =>
+    api<{ id: string; title: string }>(
+      `/passes/${encodeURIComponent(serial)}/coupons/${encodeURIComponent(couponId)}/redeem`,
+      { method: 'POST' },
+    ),
   adjust: (serial: string, stamps: number, note: string) =>
     api<PassSummary>(`/passes/${encodeURIComponent(serial)}/adjust`, {
       method: 'POST',
@@ -151,4 +164,40 @@ export const notificationsApi = {
   get: () => api<MessagesOverview>('/notifications'),
   send: (message: string, audience: MessageAudience) =>
     api<SentMessage>('/notifications', { method: 'POST', body: JSON.stringify({ message, audience }) }),
+}
+
+export type CouponStatus = 'SCHEDULED' | 'ACTIVE' | 'SOLD_OUT' | 'ENDED'
+
+export interface Coupon {
+  id: string
+  title: string
+  details: string | null
+  startsOn: string
+  endsOn: string
+  maxUses: number | null
+  uses: number
+  status: CouponStatus
+}
+
+export interface CouponsOverview {
+  maxTitleLength: number
+  maxDetailsLength: number
+  maxUses: number
+  today: string
+  latestEnd: string
+  coupons: Coupon[]
+}
+
+export interface NewCoupon {
+  title: string
+  details?: string
+  startsOn: string
+  endsOn: string
+  maxUses?: number
+}
+
+export const couponsApi = {
+  get: () => api<CouponsOverview>('/coupons'),
+  create: (coupon: NewCoupon) => api<Coupon>('/coupons', { method: 'POST', body: JSON.stringify(coupon) }),
+  end: (id: string) => api<void>(`/coupons/${encodeURIComponent(id)}/end`, { method: 'POST' }),
 }

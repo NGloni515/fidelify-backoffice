@@ -3,6 +3,7 @@ import { Html5QrcodeScanner } from 'html5-qrcode'
 import { useEffect, useEffectEvent, useState, type FormEvent } from 'react'
 import { passesApi } from '../api/client'
 import { Stamps } from '../components/Stamps'
+import { formatCalendarDate } from '../format'
 
 export function CashierPage() {
   const [serial, setSerial] = useState<string | null>(null)
@@ -36,6 +37,14 @@ export function CashierPage() {
     },
   })
 
+  const redeemCoupon = useMutation({
+    mutationFn: (couponId: string) => passesApi.redeemCoupon(serial!, couponId),
+    onSuccess: (coupon) => {
+      setNotice(`Cupón canjeado: ${coupon.title}.`)
+      void refresh()
+    },
+  })
+
   const onScan = useEffectEvent((text: string) => {
     select(text)
     setScanning(false)
@@ -57,6 +66,7 @@ export function CashierPage() {
     setNotice(null)
     stamp.reset()
     redeem.reset()
+    redeemCoupon.reset()
     setSerial(value.trim().toUpperCase())
   }
 
@@ -65,8 +75,8 @@ export function CashierPage() {
     if (manual.trim()) select(manual)
   }
 
-  const error = pass.error ?? stamp.error ?? redeem.error
-  const busy = stamp.isPending || redeem.isPending
+  const error = pass.error ?? stamp.error ?? redeem.error ?? redeemCoupon.error
+  const busy = stamp.isPending || redeem.isPending || redeemCoupon.isPending
 
   return (
     <section>
@@ -120,6 +130,28 @@ export function CashierPage() {
               Canjear premio
             </button>
           </div>
+        </div>
+      )}
+
+      {pass.data && pass.data.coupons.length > 0 && (
+        <div className="card">
+          <h2>Cupones</h2>
+          <ul className="list">
+            {pass.data.coupons.map((coupon) => (
+              <li key={coupon.id} className="list-item">
+                <div className="item-info">
+                  <strong>{coupon.title}</strong>
+                  {coupon.details && <span>{coupon.details}</span>}
+                  <span className="muted">Hasta el {formatCalendarDate(coupon.endsOn)}</span>
+                </div>
+                <div className="row">
+                  <button className="secondary" disabled={busy} onClick={() => redeemCoupon.mutate(coupon.id)}>
+                    Canjear cupón
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </section>

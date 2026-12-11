@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatCalendarDate, movementLabel, plural, stampsLabel } from './format'
+import { couponDaysLabel, couponUsesLabel, formatCalendarDate, movementLabel, plural, stampsLabel } from './format'
 
 describe('plural', () => {
   it('picks the word by the count', () => {
@@ -36,5 +36,28 @@ describe('movementLabel', () => {
 describe('formatCalendarDate', () => {
   it('keeps the day whatever the timezone', () => {
     expect(formatCalendarDate('1990-03-07')).toBe('7 de marzo de 1990')
+  })
+})
+
+describe('couponDaysLabel', () => {
+  it('names the first and the last day, both included', () => {
+    expect(couponDaysLabel('2027-02-10', '2027-02-14')).toBe('Del 10 de febrero de 2027 al 14 de febrero de 2027')
+  })
+
+  it('says so when it lasts a single day', () => {
+    expect(couponDaysLabel('2027-06-01', '2027-06-01')).toBe('Solo el 1 de junio de 2027')
+  })
+})
+
+describe('couponUsesLabel', () => {
+  it('counts uses against the limit', () => {
+    expect(couponUsesLabel(2, 50)).toBe('Usado 2 de 50 veces')
+    expect(couponUsesLabel(0, 1)).toBe('Usado 0 de 1 vez')
+  })
+
+  it('counts uses alone when there is no limit', () => {
+    expect(couponUsesLabel(0, null)).toBe('Nadie lo ha usado todavía')
+    expect(couponUsesLabel(1, null)).toBe('Usado 1 vez')
+    expect(couponUsesLabel(3, null)).toBe('Usado 3 veces')
   })
 })
