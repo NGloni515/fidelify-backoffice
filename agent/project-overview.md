@@ -74,7 +74,7 @@ Detalle en [`modulo_sesion`](features/modulo_sesion.md).
 | `/clientes` | Clientes | **funcional**, solo dueño | Lista y búsqueda de clientes |
 | `/clientes/:id` | Clientes | **funcional**, solo dueño | Ficha: datos, tarjeta, historial, ajuste manual de sellos y borrado de los datos |
 | `/tarjeta` | Mi tarjeta | **funcional**, solo dueño | Nombre, premio, sellos, colores y logo, con vista previa y aviso de contraste; el QR de inscripción para imprimir |
-| `/cupones` | Cupones | **funcional**, solo dueño | Crear cupones con fechas y límite de usos, ver cuántas veces se usaron, y terminarlos |
+| `/cupones` | Cupones | **funcional**, solo dueño | Crear cupones con fechas y límite de usos, ver cuántas veces se usaron, y terminarlos; el regalo de cumpleaños |
 | `/mensajes` | Mensajes | **funcional**, solo dueño | Mandar un mensaje al celular de todos los clientes o de un grupo, con su tope, y ver los enviados |
 | `/equipo` | Equipo | **funcional**, solo dueño | El equipo; agregar, desactivar y cambiar la contraseña de las cajeras |
 | `/cuenta` | Mi cuenta | **funcional** | Cambiar la contraseña propia |

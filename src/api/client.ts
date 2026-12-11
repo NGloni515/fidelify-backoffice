@@ -27,6 +27,7 @@ export interface UsableCoupon {
   title: string
   details: string | null
   endsOn: string
+  birthday: boolean
 }
 
 export interface PassSummary {
@@ -196,10 +197,31 @@ export interface NewCoupon {
   maxUses?: number
 }
 
+export interface BirthdayGift {
+  active: boolean
+  title: string | null
+  details: string | null
+  validDays: number
+  minDaysJoined: number
+  greetingHour: number
+  customers: number
+  withBirthday: number
+  lastYear: { given: number; used: number }
+}
+
+export interface BirthdayGiftChanges {
+  active: boolean
+  title: string
+  details?: string
+}
+
 export const couponsApi = {
   get: () => api<CouponsOverview>('/coupons'),
   create: (coupon: NewCoupon) => api<Coupon>('/coupons', { method: 'POST', body: JSON.stringify(coupon) }),
   end: (id: string) => api<void>(`/coupons/${encodeURIComponent(id)}/end`, { method: 'POST' }),
+  birthday: () => api<BirthdayGift>('/coupons/birthday'),
+  setBirthday: (changes: BirthdayGiftChanges) =>
+    api<BirthdayGift>('/coupons/birthday', { method: 'PUT', body: JSON.stringify(changes) }),
 }
 
 export interface BrandColors {

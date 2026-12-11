@@ -73,7 +73,8 @@ la mutación se usa solo para elegir el aviso.
 
 Si el cliente tiene cupones vigentes que todavía no usó (`coupons` en
 `GET /passes/:serial`), aparecen debajo de la tarjeta, cada uno con su nombre,
-sus condiciones y hasta cuándo vale. "Canjear cupón" llama a
+sus condiciones y hasta cuándo vale. El de cumpleaños lleva la etiqueta
+"Cumpleaños" (`birthday: true`): es solo de ese cliente. "Canjear cupón" llama a
 `POST /passes/:serial/coupons/:couponId/redeem`; al terminar bien el aviso dice
 "Cupón canjeado: {nombre}." y el cupón desaparece de la lista, porque la
 tarjeta se vuelve a pedir.
