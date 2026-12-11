@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { QRCodeCanvas } from 'qrcode.react'
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { customersApi, passesApi, type CustomerDetail } from '../api/client'
@@ -86,6 +87,49 @@ function EraseSection({ customer }: { customer: CustomerDetail }) {
   )
 }
 
+function RecoverSection({ pass }: { pass: CustomerDetail['passes'][number] }) {
+  const options = [
+    { device: 'iPhone', link: pass.walletLinks.apple },
+    { device: 'Android', link: pass.walletLinks.google },
+  ].filter((option): option is { device: string; link: string } => option.link !== null)
+  const [device, setDevice] = useState<string | null>(null)
+  const shown = options.find((option) => option.device === device)
+
+  if (options.length === 0) return null
+
+  return (
+    <div className="card">
+      <h2>Guardar la tarjeta otra vez</h2>
+      <p className="muted">
+        Para quien perdió su tarjeta o cambió de celular. Comprueba primero que sea la persona de esta ficha: quien escanee
+        el QR se lleva su tarjeta, con sus sellos y premios.
+      </p>
+      <div className="row">
+        {options.map((option) => (
+          <button
+            key={option.device}
+            type="button"
+            className="secondary"
+            aria-pressed={option.device === device}
+            onClick={() => setDevice(option.device === device ? null : option.device)}
+          >
+            {option.device === device ? 'Ocultar el QR' : `QR para ${option.device}`}
+          </button>
+        ))}
+      </div>
+      {shown && (
+        <QRCodeCanvas
+          className="qr"
+          value={shown.link}
+          size={200}
+          marginSize={4}
+          title={`QR para guardar la tarjeta en un ${shown.device}`}
+        />
+      )}
+    </div>
+  )
+}
+
 function PassSection({ customerId, pass }: { customerId: string; pass: CustomerDetail['passes'][number] }) {
   const queryClient = useQueryClient()
   const [notice, setNotice] = useState<string | null>(null)
@@ -127,6 +171,8 @@ function PassSection({ customerId, pass }: { customerId: string; pass: CustomerD
           Premios disponibles: <strong>{pass.rewardsReady}</strong> ({pass.program.rewardText})
         </p>
       </div>
+
+      <RecoverSection pass={pass} />
 
       <div className="card">
         <h2>Historial</h2>

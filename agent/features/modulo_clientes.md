@@ -4,8 +4,9 @@ Dos pantallas, solo para el dueño:
 
 - **Clientes** (`/clientes`): la lista de quienes se inscribieron, con buscador
   y páginas.
-- **Ficha** (`/clientes/:id`): los datos de un cliente, su tarjeta, su
-  historial, el ajuste manual de sellos y el borrado de sus datos.
+- **Ficha** (`/clientes/:id`): los datos de un cliente, su tarjeta, el QR para
+  guardarla otra vez, su historial, el ajuste manual de sellos y el borrado de
+  sus datos.
 
 Contraparte de `fidelify-backend/agent/features/modulo_clientes.md` (búsqueda,
 ficha y borrado) y `modulo_sellos.md` (la regla del ajuste), que tienen el **contrato de
@@ -18,7 +19,7 @@ los endpoints**. Este documento describe solo el lado del panel.
 | Archivo | Qué |
 |---|---|
 | `src/pages/CustomersPage.tsx` | La lista, y el componente `CustomerRow` |
-| `src/pages/CustomerPage.tsx` | La ficha, con `Detail`, `PassSection` y `EraseSection` |
+| `src/pages/CustomerPage.tsx` | La ficha, con `Detail`, `PassSection`, `RecoverSection` y `EraseSection` |
 | `src/api/client.ts` | `customersApi` (`search`, `get`, `erase`), `passesApi.adjust` y los tipos `CustomerList`, `CustomerDetail` y `Movement` |
 | `src/format.ts` | Fechas en `es-EC` y el texto de cada movimiento ("+2 sellos", "Ajuste: -1 sello") |
 | `src/components/OwnerOnly.tsx` | Envuelve las dos rutas en `main.tsx` |
@@ -62,6 +63,20 @@ ve a un cliente a la vez, el de la tarjeta que escanea en la caja.
   se lee el mensaje del backend.
 - Tras un ajuste se invalidan la ficha (`['customer', id]`) y la lista
   (`['customers']`). Nada se pinta antes de la respuesta.
+
+## Guardar la tarjeta otra vez
+
+Para el cliente que perdió su tarjeta o cambió de celular: la página pública ya
+no se la devuelve con solo escribir su teléfono, y lo manda al mostrador.
+
+- Un botón por billetera, "QR para iPhone" y "QR para Android". El cliente
+  escanea el QR con su celular y la tarjeta se guarda con sus sellos.
+- **El QR no se ve hasta pedirlo, y se muestra uno a la vez**: quien lo escanee se
+  lleva la tarjeta, y con dos juntos la cámara puede leer el que no es. La
+  pantalla pide comprobar antes que sea la persona de la ficha.
+- Los enlaces llegan armados del backend (`walletLinks`). Si uno es `null`, esa
+  billetera no está configurada y su botón no sale; sin ninguno, no sale la
+  sección.
 
 ## Borrar los datos
 

@@ -81,7 +81,7 @@ Los valores están en [`../design-system.md`](../design-system.md) §2.1.
 | `muted` | párrafo secundario |
 | `stamps`, `stamp` (+ `filled`) | los círculos de la tarjeta |
 | `preview`, `wallet-preview` (+ `-row`, `-brand`, `-field`, `-label`, `-reward`) | la vista previa de la tarjeta en Mi tarjeta. Sus colores son los del negocio, en `style` en línea porque salen de datos |
-| `qr`, `join-link` | el QR de inscripción y su enlace |
+| `qr`, `join-link` | el QR de inscripción y su enlace; `qr` es también el de la ficha del cliente |
 
 `input[type='color']` lleva su propio alto y no se estira: con el `flex: 1` del
 resto de los inputs, dentro de un `label` en columna, queda de 20px. La casilla

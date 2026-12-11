@@ -116,6 +116,8 @@ export interface CustomerDetail {
     balance: number
     rewardsReady: number
     program: { name: string; stampsRequired: number; rewardText: string }
+    /** Absolute links to save the card again; null while that wallet is off. */
+    walletLinks: { apple: string | null; google: string | null }
     movements: Movement[]
   }[]
 }
