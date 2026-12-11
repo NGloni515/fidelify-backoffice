@@ -95,6 +95,19 @@ textarea { resize: vertical; }
 .stamp { width: 30px; height: 30px; border-radius: 50%; border: 2px dashed var(--border); }
 .stamp.filled { background: var(--accent); border: 2px solid var(--accent); }
 
+input[type='color'] { flex: none; min-width: 0; height: 44px; padding: 4px; cursor: pointer; }
+.preview { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.wallet-preview { display: flex; flex-direction: column; gap: 14px; max-width: 360px; padding: 16px; border-radius: 14px; }
+.wallet-preview-row { display: flex; justify-content: space-between; gap: 10px; }
+.wallet-preview-brand { display: flex; align-items: center; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+.wallet-preview-brand img { max-height: 40px; max-width: 120px; }
+.wallet-preview-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wallet-preview-field.end { text-align: right; }
+.wallet-preview-label { font-size: 0.8rem; font-weight: 600; }
+.wallet-preview-reward { font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
+.qr { display: block; margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; }
+.join-link { display: inline-block; margin-top: 8px; color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
+
 @media (max-width: 720px) {
   .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .sidebar { border-right: 0; border-bottom: 1px solid var(--border); padding: 12px; }

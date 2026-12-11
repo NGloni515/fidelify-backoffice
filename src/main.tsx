@@ -7,13 +7,13 @@ import './index.css'
 import { AppLayout } from './layout/AppLayout'
 import { OwnerOnly } from './components/OwnerOnly'
 import { AccountPage } from './pages/AccountPage'
+import { CardPage } from './pages/CardPage'
 import { CouponsPage } from './pages/CouponsPage'
 import { CustomerPage } from './pages/CustomerPage'
 import { CustomersPage } from './pages/CustomersPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { MessagesPage } from './pages/MessagesPage'
-import { Placeholder } from './pages/Placeholder'
 import { TeamPage } from './pages/TeamPage'
 
 async function requireSession() {
@@ -69,10 +69,9 @@ const router = createBrowserRouter([
       {
         path: 'tarjeta',
         element: (
-          <Placeholder
-            title="Mi tarjeta"
-            description="Logo, colores, cuántos sellos se necesitan y cuál es el premio. Incluye el QR de inscripción."
-          />
+          <OwnerOnly title="Mi tarjeta">
+            <CardPage />
+          </OwnerOnly>
         ),
       },
       {

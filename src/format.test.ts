@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { couponDaysLabel, couponUsesLabel, formatCalendarDate, movementLabel, plural, stampsLabel } from './format'
+import {
+  contrastLabel,
+  contrastRatio,
+  couponDaysLabel,
+  couponUsesLabel,
+  formatCalendarDate,
+  movementLabel,
+  plural,
+  stampsLabel,
+} from './format'
 
 describe('plural', () => {
   it('picks the word by the count', () => {
@@ -59,5 +68,24 @@ describe('couponUsesLabel', () => {
     expect(couponUsesLabel(0, null)).toBe('Nadie lo ha usado todavía')
     expect(couponUsesLabel(1, null)).toBe('Usado 1 vez')
     expect(couponUsesLabel(3, null)).toBe('Usado 3 veces')
+  })
+})
+
+describe('contrastRatio', () => {
+  it('goes from 1, the same color, to 21, black on white', () => {
+    expect(contrastRatio('#000000', '#FFFFFF')).toBe(21)
+    expect(contrastRatio('#591223', '#591223')).toBe(1)
+  })
+
+  it('does not depend on which color is the text', () => {
+    expect(contrastRatio('#777777', '#FFFFFF')).toBeCloseTo(4.48, 2)
+    expect(contrastRatio('#FFFFFF', '#777777')).toBeCloseTo(4.48, 2)
+  })
+})
+
+describe('contrastLabel', () => {
+  it('reads as a ratio with one decimal', () => {
+    expect(contrastLabel(21)).toBe('21 a 1')
+    expect(contrastLabel(4.477)).toBe('4,5 a 1')
   })
 })

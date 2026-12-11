@@ -56,6 +56,9 @@ src/
   de la sesión.
 - `request()` lleva `credentials: 'include'` **siempre**: sin eso el navegador
   descarta la cookie de sesión en peticiones de origen cruzado.
+- `request()` manda `Content-Type: application/json`, salvo que el body sea un
+  `FormData` (la subida del logo): ese lo pone el navegador, con su `boundary`.
+  Fijarlo a mano rompe la subida.
 - `fetch` **no lanza** en 4xx/5xx — por eso `request()` revisa `res.ok` y tira
   `ApiError` con el `status`. Nunca asumir que un `await fetch` que no explotó
   salió bien.

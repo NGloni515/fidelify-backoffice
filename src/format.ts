@@ -32,3 +32,23 @@ export function couponUsesLabel(uses: number, maxUses: number | null) {
   if (maxUses !== null) return `Usado ${uses.toLocaleString('es-EC')} de ${plural(maxUses, 'vez', 'veces')}`
   return uses === 0 ? 'Nadie lo ha usado todavía' : `Usado ${plural(uses, 'vez', 'veces')}`
 }
+
+function luminance(hex: string) {
+  const channel = (start: number) => {
+    const value = parseInt(hex.slice(start, start + 2), 16) / 255
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5)
+}
+
+// WCAG 2 contrast ratio of two #RRGGBB colors, from 1 to 21.
+export function contrastRatio(a: string, b: string) {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (light + 0.05) / (dark + 0.05)
+}
+
+export const MIN_READABLE_CONTRAST = 4.5
+
+export function contrastLabel(ratio: number) {
+  return `${ratio.toLocaleString('es-EC', { maximumFractionDigits: 1 })} a 1`
+}
