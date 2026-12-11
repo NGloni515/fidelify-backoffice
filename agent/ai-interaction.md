@@ -4,8 +4,7 @@
 
 - Conciso y directo. Explicar lo no obvio, no lo evidente.
 - Preguntar antes de refactors grandes o cambios de arquitectura.
-- No agregar features que nadie pidió. Las secciones marcadas "Próximamente" no
-  son una invitación a construirlas.
+- No agregar features que nadie pidió.
 - Nunca borrar archivos sin confirmar.
 
 ## Flujo por cambio

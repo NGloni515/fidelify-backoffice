@@ -46,9 +46,9 @@ Dos, definidos en el backend (`StaffRole`):
 
 El rol llega con la sesión (`user.role`) y decide dos cosas: a dónde se va
 tras entrar (la cajera a `/caja`, el dueño a `/`) y si se ven **Inicio**,
-**Clientes**, **Cupones**, **Mensajes** y **Equipo**, que son solo del dueño.
-Ocultarlos es cosmética: la regla la hace cumplir el backend, que le responde
-403 a una cajera. Las demás secciones todavía no distinguen roles.
+**Clientes**, **Mi tarjeta**, **Cupones**, **Mensajes** y **Equipo**, que son
+solo del dueño. Ocultarlos es cosmética: la regla la hace cumplir el backend,
+que le responde 403 a una cajera. La cajera ve **Caja** y **Mi cuenta**.
 
 ---
 
@@ -73,7 +73,7 @@ Detalle en [`modulo_sesion`](features/modulo_sesion.md).
 | `/caja` | Caja | **funcional** | Escanear la tarjeta, dar sello, canjear premio y cupones |
 | `/clientes` | Clientes | **funcional**, solo dueño | Lista y búsqueda de clientes |
 | `/clientes/:id` | Clientes | **funcional**, solo dueño | Ficha: datos, tarjeta, historial, ajuste manual de sellos y borrado de los datos |
-| `/tarjeta` | Mi tarjeta | marcador | Logo, colores, cuántos sellos se necesitan y cuál es el premio. Incluye el QR de inscripción |
+| `/tarjeta` | Mi tarjeta | **funcional**, solo dueño | Nombre, premio, sellos, colores y logo, con vista previa y aviso de contraste; el QR de inscripción para imprimir |
 | `/cupones` | Cupones | **funcional**, solo dueño | Crear cupones con fechas y límite de usos, ver cuántas veces se usaron, y terminarlos |
 | `/mensajes` | Mensajes | **funcional**, solo dueño | Mandar un mensaje al celular de todos los clientes o de un grupo, con su tope, y ver los enviados |
 | `/equipo` | Equipo | **funcional**, solo dueño | El equipo; agregar, desactivar y cambiar la contraseña de las cajeras |
@@ -81,8 +81,7 @@ Detalle en [`modulo_sesion`](features/modulo_sesion.md).
 
 Todas menos `/login` cuelgan de `AppLayout` (barra lateral + contenido) y
 **exigen sesión**: el `loader` de la ruta padre manda a `/login` a quien no la
-tenga. Los marcadores usan el componente `Placeholder`, que dice qué va a haber
-en la sección.
+tenga.
 
 `/caja` se carga con `lazy`: el lector de QR pesa más que el resto del panel
 junto y solo se usa ahí.
@@ -114,6 +113,7 @@ panel llama a `VITE_API_URL`.
 - Inicio: [`modulo_inicio`](features/modulo_inicio.md)
 - Clientes: [`modulo_clientes`](features/modulo_clientes.md)
 - Cupones: [`modulo_cupones`](features/modulo_cupones.md)
+- Mi tarjeta: [`modulo_tarjeta`](features/modulo_tarjeta.md)
 - Mensajes: [`modulo_mensajes`](features/modulo_mensajes.md)
 - Equipo y Mi cuenta: [`modulo_equipo`](features/modulo_equipo.md)
 - Backend: `fidelify-backend/agent/features/modulo_auth.md` (tokens y contrato

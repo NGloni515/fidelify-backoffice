@@ -15,7 +15,8 @@ export async function request<T>(path: string, init?: RequestInit, accessToken?:
     // The refresh token is an HttpOnly cookie; without this the browser drops it cross-origin.
     credentials: 'include',
     headers: {
-      'Content-Type': 'application/json',
+      // The browser sets a multipart body's own Content-Type, with its boundary.
+      ...(init?.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
       ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
       ...init?.headers,
     },

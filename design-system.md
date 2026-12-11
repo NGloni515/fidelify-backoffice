@@ -64,7 +64,7 @@ Los valores están en [`../design-system.md`](../design-system.md) §2.1.
 | `login`, `login-card` | pantalla de acceso: una tarjeta centrada |
 | `loading` | "Cargando…" mientras se restaura la sesión |
 | `nav-link` (+ `active`) | enlace de sección. `active` lo pone `NavLink` |
-| `card` (+ `empty`) | contenedor. `empty` es el marcador "Próximamente" |
+| `card` (+ `empty`) | contenedor. `empty` es un aviso centrado de que no hay nada que mostrar ("No tiene una tarjeta activa.") |
 | `row` | fila de controles que se parte en varias líneas si no caben |
 | `alert ok`, `alert error` | aviso de resultado |
 | `form-stack` | formulario en columna: un campo debajo del otro, con su aviso y su botón |
@@ -79,6 +79,11 @@ Los valores están en [`../design-system.md`](../design-system.md) §2.1.
 | `tags`, `tag` | etiquetas chicas y neutras: el rol, "Desactivada" |
 | `muted` | párrafo secundario |
 | `stamps`, `stamp` (+ `filled`) | los círculos de la tarjeta |
+| `preview`, `wallet-preview` (+ `-row`, `-brand`, `-field`, `-label`, `-reward`) | la vista previa de la tarjeta en Mi tarjeta. Sus colores son los del negocio, en `style` en línea porque salen de datos |
+| `qr`, `join-link` | el QR de inscripción y su enlace |
+
+`input[type='color']` lleva su propio alto y no se estira: con el `flex: 1` del
+resto de los inputs, dentro de un `label` en columna, queda de 20px.
 
 `button`, `input`, `select`, `textarea` y `label` están estilizados por etiqueta: un `<button>` es
 primario sin clase, y `className="secondary"` lo hace secundario. Un `<label>`
@@ -103,10 +108,13 @@ del cliente. El texto del error es el del backend.
 **Formularios.** Van en una `card form-stack`, con un `label` que envuelve a
 cada campo. La ayuda va en un `hint` dentro del mismo `label`. En Equipo el
 primario es "Agregar cajera" y en Cupones "Crear cupón"; las acciones de cada
-fila son `secondary`.
+fila son `secondary`. En Mi tarjeta es "Guardar cambios"; "Quitar el logo" y
+"Descargar QR para imprimir" son `secondary`.
 
-**Secciones sin construir.** Usan `Placeholder`, que explica qué va a haber. No
-se deja una ruta en blanco.
+**Contraste del negocio.** Mi tarjeta avisa en un `alert error` cuando el texto
+o las etiquetas quedan bajo 4,5 a 1 contra el fondo, y deja guardar
+([`../design-system.md`](../design-system.md) §2.2). No hay un token de
+advertencia: el aviso usa el de error.
 
 ---
 
@@ -129,6 +137,7 @@ Toda pantalla nueva se mira a ancho de celular antes de darla por terminada.
 | Con una tarjeta cargada hay dos primarios a la vez: "Escanear código QR" y "+ Dar sello" | `CashierPage.tsx` |
 | `#fff` literal como texto del botón primario | `src/index.css` |
 | El favicon es el de la plantilla de Vite | `public/favicon.svg` |
+| El selector de archivo del logo es el nativo: su texto sale en el idioma del navegador | `CardPage.tsx` |
 
 ---
 

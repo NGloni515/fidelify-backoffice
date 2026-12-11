@@ -201,3 +201,46 @@ export const couponsApi = {
   create: (coupon: NewCoupon) => api<Coupon>('/coupons', { method: 'POST', body: JSON.stringify(coupon) }),
   end: (id: string) => api<void>(`/coupons/${encodeURIComponent(id)}/end`, { method: 'POST' }),
 }
+
+export interface BrandColors {
+  background: string
+  foreground: string
+  label: string
+}
+
+export interface CardView {
+  business: { name: string; slug: string }
+  program: { name: string; stampsRequired: number; rewardText: string }
+  colors: BrandColors
+  logoUrl: string | null
+  joinUrl: string | null
+  printable: boolean
+  limits: {
+    maxProgramNameLength: number
+    maxRewardLength: number
+    minStamps: number
+    maxStamps: number
+    minLogoSide: number
+    maxLogoBytes: number
+  }
+}
+
+export interface CardChanges {
+  programName?: string
+  rewardText?: string
+  stampsRequired?: number
+  backgroundColor?: string
+  foregroundColor?: string
+  labelColor?: string
+}
+
+export const cardApi = {
+  get: () => api<CardView>('/card'),
+  update: (changes: CardChanges) => api<CardView>('/card', { method: 'PATCH', body: JSON.stringify(changes) }),
+  setLogo: (file: File) => {
+    const body = new FormData()
+    body.append('logo', file)
+    return api<CardView>('/card/logo', { method: 'PUT', body })
+  },
+  removeLogo: () => api<CardView>('/card/logo', { method: 'DELETE' }),
+}
