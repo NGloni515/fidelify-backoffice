@@ -142,6 +142,11 @@ export function CashierPage() {
                 <div className="item-info">
                   <strong>{coupon.title}</strong>
                   {coupon.details && <span>{coupon.details}</span>}
+                  {coupon.birthday && (
+                    <span className="tags">
+                      <span className="tag">Cumpleaños</span>
+                    </span>
+                  )}
                   <span className="muted">Hasta el {formatCalendarDate(coupon.endsOn)}</span>
                 </div>
                 <div className="row">

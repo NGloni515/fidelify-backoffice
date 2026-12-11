@@ -96,6 +96,8 @@ textarea { resize: vertical; }
 .stamp.filled { background: var(--accent); border: 2px solid var(--accent); }
 
 input[type='color'] { flex: none; min-width: 0; height: 44px; padding: 4px; cursor: pointer; }
+label.check { flex-direction: row; align-items: center; gap: 10px; }
+input[type='checkbox'] { flex: none; min-width: 0; width: 20px; height: 20px; margin: 0; padding: 0; accent-color: var(--accent); cursor: pointer; }
 .preview { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .wallet-preview { display: flex; flex-direction: column; gap: 14px; max-width: 360px; padding: 16px; border-radius: 14px; }
 .wallet-preview-row { display: flex; justify-content: space-between; gap: 10px; }

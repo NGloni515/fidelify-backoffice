@@ -76,14 +76,16 @@ Los valores están en [`../design-system.md`](../design-system.md) §2.1.
 | `back` | enlace para volver, arriba del título |
 | `facts` | pares dato–valor (`dl`); bajo 720px el valor va debajo del dato |
 | `stats`, `stat`, `stat-label`, `stat-value` | fila de tarjetas de número del Inicio: etiqueta, valor en el tamaño del título de página y un `hint` debajo |
-| `tags`, `tag` | etiquetas chicas y neutras: el rol, "Desactivada" |
+| `tags`, `tag` | etiquetas chicas y neutras: el rol, "Desactivada", "Cumpleaños" |
+| `check` | un `label` con una casilla a la izquierda y su texto al lado, en vez de arriba |
 | `muted` | párrafo secundario |
 | `stamps`, `stamp` (+ `filled`) | los círculos de la tarjeta |
 | `preview`, `wallet-preview` (+ `-row`, `-brand`, `-field`, `-label`, `-reward`) | la vista previa de la tarjeta en Mi tarjeta. Sus colores son los del negocio, en `style` en línea porque salen de datos |
 | `qr`, `join-link` | el QR de inscripción y su enlace |
 
 `input[type='color']` lleva su propio alto y no se estira: con el `flex: 1` del
-resto de los inputs, dentro de un `label` en columna, queda de 20px.
+resto de los inputs, dentro de un `label` en columna, queda de 20px. La casilla
+(`input[type='checkbox']`) tampoco: mide 20px y toma `--accent` como color.
 
 `button`, `input`, `select`, `textarea` y `label` están estilizados por etiqueta: un `<button>` es
 primario sin clase, y `className="secondary"` lo hace secundario. Un `<label>`
@@ -108,7 +110,7 @@ del cliente. El texto del error es el del backend.
 **Formularios.** Van en una `card form-stack`, con un `label` que envuelve a
 cada campo. La ayuda va en un `hint` dentro del mismo `label`. En Equipo el
 primario es "Agregar cajera" y en Cupones "Crear cupón"; las acciones de cada
-fila son `secondary`. En Mi tarjeta es "Guardar cambios"; "Quitar el logo" y
+fila y "Guardar regalo" son `secondary`. En Mi tarjeta es "Guardar cambios"; "Quitar el logo" y
 "Descargar QR para imprimir" son `secondary`.
 
 **Contraste del negocio.** Mi tarjeta avisa en un `alert error` cuando el texto

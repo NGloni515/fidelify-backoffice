@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
-import { couponsApi, type Coupon, type CouponStatus, type CouponsOverview } from '../api/client'
-import { couponDaysLabel, couponUsesLabel, formatCalendarDate } from '../format'
+import { couponsApi, type BirthdayGift, type Coupon, type CouponStatus, type CouponsOverview } from '../api/client'
+import { couponDaysLabel, couponUsesLabel, formatCalendarDate, plural } from '../format'
 
 const STATUS_LABEL: Record<CouponStatus, string> = {
   SCHEDULED: 'Programado',
@@ -35,6 +35,7 @@ export function CouponsPage() {
         <>
           <CouponForm data={overview.data} onCreated={setCreated} />
           <CouponList coupons={overview.data.coupons} />
+          <BirthdaySection limits={overview.data} />
         </>
       )}
     </section>
@@ -194,5 +195,107 @@ function CouponRow({ coupon }: { coupon: Coupon }) {
       )}
       {end.error && <div className="alert error">{end.error.message}</div>}
     </li>
+  )
+}
+
+type TextLimits = Pick<CouponsOverview, 'maxTitleLength' | 'maxDetailsLength'>
+
+function BirthdaySection({ limits }: { limits: TextLimits }) {
+  const [saved, setSaved] = useState<BirthdayGift | null>(null)
+  const gift = useQuery({ queryKey: ['birthday-gift'], queryFn: couponsApi.birthday })
+
+  return (
+    <div className="card form-stack">
+      <h2>Regalo de cumpleaños</h2>
+      {gift.isPending && <p className="muted">Cargando…</p>}
+      {gift.error && <div className="alert error">{gift.error.message}</div>}
+      {gift.data && (
+        <>
+          <p className="muted">
+            El día de su cumpleaños, a las {gift.data.greetingHour}:00, a cada cliente le suena el celular con un
+            saludo y el regalo aparece en su tarjeta. Vale {gift.data.validDays} días y se usa una vez, en la caja.
+          </p>
+          <p className="muted">
+            {`Lo reciben quienes dejaron su cumpleaños al inscribirse (${gift.data.withBirthday.toLocaleString('es-EC')} de ${plural(gift.data.customers, 'cliente', 'clientes')}) y se inscribieron al menos ${gift.data.minDaysJoined} días antes.`}
+          </p>
+          {gift.data.lastYear.given > 0 && (
+            <p className="muted">
+              En los últimos 12 meses: {plural(gift.data.lastYear.given, 'regalo entregado', 'regalos entregados')},{' '}
+              {plural(gift.data.lastYear.used, 'usado', 'usados')}.
+            </p>
+          )}
+          {saved && (
+            <div className="alert ok">
+              {saved.active
+                ? `Listo. Cada cliente va a recibir “${saved.title}” en su cumpleaños.`
+                : 'Listo. Nadie recibe un regalo en su cumpleaños hasta que lo vuelvas a activar.'}
+            </div>
+          )}
+          <BirthdayForm key={giftKey(gift.data)} gift={gift.data} limits={limits} onSaved={setSaved} />
+        </>
+      )}
+    </div>
+  )
+}
+
+const giftKey = (gift: BirthdayGift) => JSON.stringify([gift.active, gift.title, gift.details])
+
+function BirthdayForm({
+  gift,
+  limits,
+  onSaved,
+}: {
+  gift: BirthdayGift
+  limits: TextLimits
+  onSaved: (gift: BirthdayGift | null) => void
+}) {
+  const queryClient = useQueryClient()
+  const [active, setActive] = useState(gift.active)
+  const [title, setTitle] = useState(gift.title ?? '')
+  const [details, setDetails] = useState(gift.details ?? '')
+  const changed = active !== gift.active || title !== (gift.title ?? '') || details !== (gift.details ?? '')
+
+  const save = useMutation({
+    mutationFn: () => couponsApi.setBirthday({ active, title, details: details || undefined }),
+    onSuccess: (result) => {
+      queryClient.setQueryData(['birthday-gift'], result)
+      onSaved(result)
+    },
+  })
+
+  function onSubmit(e: FormEvent) {
+    e.preventDefault()
+    onSaved(null)
+    save.mutate()
+  }
+
+  return (
+    <form className="form-stack" onSubmit={onSubmit}>
+      <label className="check">
+        <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} />
+        Regalar un cupón a cada cliente en su cumpleaños
+      </label>
+      <label>
+        Regalo
+        <input value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={limits.maxTitleLength} />
+        <span className="hint">Corto, como “1 cono gratis”: va en la tarjeta y en el saludo.</span>
+      </label>
+      <label>
+        Condiciones (opcional)
+        <textarea
+          value={details}
+          onChange={(e) => setDetails(e.target.value)}
+          maxLength={limits.maxDetailsLength}
+          rows={2}
+        />
+        <span className="hint">Se ven al reverso de la tarjeta, como “De cualquier sabor”.</span>
+      </label>
+      {save.error && <div className="alert error">{save.error.message}</div>}
+      <div className="row">
+        <button type="submit" className="secondary" disabled={!changed || save.isPending}>
+          {save.isPending ? 'Guardando…' : 'Guardar regalo'}
+        </button>
+      </div>
+    </form>
   )
 }
