@@ -1,7 +1,7 @@
 # Módulo Caja
 
 La pantalla con la que se atiende: encontrar la tarjeta del cliente, darle un
-sello y canjearle un premio.
+sello, canjearle un premio y canjearle un cupón.
 
 Contraparte de `fidelify-backend/agent/features/modulo_sellos.md`, que tiene las
 **reglas de sellos y el contrato completo de los endpoints**. Este documento
@@ -15,7 +15,7 @@ describe solo el lado del panel.
 |---|---|
 | `src/pages/CashierPage.tsx` | La pantalla |
 | `src/components/Stamps.tsx` | Los círculos de la tarjeta, compartidos con la ficha del cliente |
-| `src/api/client.ts` | `passesApi` (`get`, `stamp`, `redeem`) y los tipos `PassDetail` y `PassSummary` |
+| `src/api/client.ts` | `passesApi` (`get`, `stamp`, `redeem`, `redeemCoupon`) y los tipos `PassDetail`, `PassSummary` y `UsableCoupon` |
 | `src/main.tsx` | Registra `/caja` con `lazy` |
 
 ---
@@ -69,6 +69,18 @@ Al terminar bien:
 Los sellos en pantalla salen siempre de `GET /passes/:serial`. La respuesta de
 la mutación se usa solo para elegir el aviso.
 
+### 4. Canjear un cupón
+
+Si el cliente tiene cupones vigentes que todavía no usó (`coupons` en
+`GET /passes/:serial`), aparecen debajo de la tarjeta, cada uno con su nombre,
+sus condiciones y hasta cuándo vale. "Canjear cupón" llama a
+`POST /passes/:serial/coupons/:couponId/redeem`; al terminar bien el aviso dice
+"Cupón canjeado: {nombre}." y el cupón desaparece de la lista, porque la
+tarjeta se vuelve a pedir.
+
+Sin cupones, la sección no aparece. Los cupones programados no se muestran: no
+se pueden canjear todavía.
+
 ---
 
 ## Reglas
@@ -80,7 +92,7 @@ la mutación se usa solo para elegir el aviso.
   agregado." que sobrevive al siguiente cliente es un sello que la cajera cree
   haber dado dos veces.
 - **Se muestra el mensaje del backend**, sea de la consulta o de cualquiera de
-  las dos operaciones.
+  las operaciones ("Este cupón ya se agotó").
 - **Una tarjeta de otro negocio se ve igual que una que no existe**: "Tarjeta no
   encontrada".
 - **Si el token vence a mitad del turno, el sello se da igual.** `api()` renueva

@@ -13,8 +13,8 @@ cliente, no técnicos, y la pantalla de caja se usa desde un celular o una table
 sobre el mostrador, con clientes esperando.
 
 Hoy funcionan el **inicio de sesión**, la **caja**, **Inicio**, **Clientes**,
-**Mensajes** y **Equipo** (los cuatro solo del dueño) y **Mi cuenta**. Las
-demás secciones son marcadores.
+**Cupones**, **Mensajes** y **Equipo** (los cinco solo del dueño) y **Mi
+cuenta**. Las demás secciones son marcadores.
 
 ## La lógica de negocio vive en el backend
 
@@ -49,10 +49,11 @@ Este panel lleva la marca de **Fidelify**. La página pública
 
 Detalle por módulo, en `agent/features/`: `modulo_sesion.md`,
 `modulo_caja.md`, `modulo_inicio.md`, `modulo_clientes.md`,
-`modulo_mensajes.md` y `modulo_equipo.md`. El contrato de los endpoints está
-del lado del backend, en `../fidelify-backend/agent/features/`
-(`modulo_auth.md`, `modulo_sellos.md`, `modulo_inicio.md`,
-`modulo_clientes.md`, `modulo_mensajes.md` y `modulo_equipo.md`).
+`modulo_cupones.md`, `modulo_mensajes.md` y `modulo_equipo.md`. El contrato de
+los endpoints está del lado del backend, en
+`../fidelify-backend/agent/features/` (`modulo_auth.md`, `modulo_sellos.md`,
+`modulo_inicio.md`, `modulo_clientes.md`, `modulo_cupones.md`,
+`modulo_mensajes.md` y `modulo_equipo.md`).
 
 ## Comandos
 

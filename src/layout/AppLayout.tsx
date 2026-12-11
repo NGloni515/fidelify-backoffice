@@ -7,7 +7,7 @@ const links = [
   { to: '/caja', label: 'Caja' },
   { to: '/clientes', label: 'Clientes', ownerOnly: true },
   { to: '/tarjeta', label: 'Mi tarjeta' },
-  { to: '/cupones', label: 'Cupones' },
+  { to: '/cupones', label: 'Cupones', ownerOnly: true },
   { to: '/mensajes', label: 'Mensajes', ownerOnly: true },
   { to: '/equipo', label: 'Equipo', ownerOnly: true },
   { to: '/cuenta', label: 'Mi cuenta' },

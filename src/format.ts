@@ -21,3 +21,14 @@ export function movementLabel(type: 'STAMP' | 'REDEEM' | 'ADJUST', amount: numbe
   const signed = `${amount > 0 ? '+' : '-'}${stampsLabel(Math.abs(amount))}`
   return type === 'ADJUST' ? `Ajuste: ${signed}` : signed
 }
+
+export function couponDaysLabel(startsOn: string, endsOn: string) {
+  return startsOn === endsOn
+    ? `Solo el ${formatCalendarDate(endsOn)}`
+    : `Del ${formatCalendarDate(startsOn)} al ${formatCalendarDate(endsOn)}`
+}
+
+export function couponUsesLabel(uses: number, maxUses: number | null) {
+  if (maxUses !== null) return `Usado ${uses.toLocaleString('es-EC')} de ${plural(maxUses, 'vez', 'veces')}`
+  return uses === 0 ? 'Nadie lo ha usado todavía' : `Usado ${plural(uses, 'vez', 'veces')}`
+}

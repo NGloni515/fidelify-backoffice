@@ -7,6 +7,7 @@ import './index.css'
 import { AppLayout } from './layout/AppLayout'
 import { OwnerOnly } from './components/OwnerOnly'
 import { AccountPage } from './pages/AccountPage'
+import { CouponsPage } from './pages/CouponsPage'
 import { CustomerPage } from './pages/CustomerPage'
 import { CustomersPage } from './pages/CustomersPage'
 import { HomePage } from './pages/HomePage'
@@ -76,7 +77,11 @@ const router = createBrowserRouter([
       },
       {
         path: 'cupones',
-        element: <Placeholder title="Cupones" description="Cupones con fecha de vencimiento y límite de usos." />,
+        element: (
+          <OwnerOnly title="Cupones">
+            <CouponsPage />
+          </OwnerOnly>
+        ),
       },
       {
         path: 'mensajes',

@@ -89,8 +89,8 @@ que envuelve su `<input>` queda con el texto arriba del campo.
 ## 4. Componentes
 
 **Botones.** Un primario por vista. En la caja, con una tarjeta cargada, ese
-lugar es de "+ Dar sello"; "Canjear premio", "Buscar" y "Cancelar" son
-`secondary`.
+lugar es de "+ Dar sello"; "Canjear premio", "Canjear cupón", "Buscar" y
+"Cancelar" son `secondary`.
 
 **Sellos.** `Stamps` (`src/components/Stamps.tsx`) pinta un círculo por cada
 sello del programa, en la caja y en la ficha del cliente. Lleva
@@ -102,7 +102,8 @@ del cliente. El texto del error es el del backend.
 
 **Formularios.** Van en una `card form-stack`, con un `label` que envuelve a
 cada campo. La ayuda va en un `hint` dentro del mismo `label`. En Equipo el
-primario es "Agregar cajera"; las acciones de cada fila son `secondary`.
+primario es "Agregar cajera" y en Cupones "Crear cupón"; las acciones de cada
+fila son `secondary`.
 
 **Secciones sin construir.** Usan `Placeholder`, que explica qué va a haber. No
 se deja una ruta en blanco.
